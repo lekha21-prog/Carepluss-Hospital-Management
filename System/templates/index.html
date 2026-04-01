@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+home
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-light py-5 text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold text-text-dark mb-3">Welcome to Careplus Hospital</h1>
+    <p class="lead text-muted">
+       CarePlus is a premier healthcare institution dedicated to providing world-class medical services. Our mission is to deliver compassionate care with the help of our expert medical professionals and state-of-the-art facilities.
+    </p>
+  </div>
+</section>
+
+
+<section class="container my-5">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body text-center bg-primary text-white rounded-4 p-4">
+          <h2 class="fw-bold">Patient First</h2>
+          <p class="mt-3">
+            Putting patients at the heart of everything we do. Expert medical attention with a compassionate touch for you and your family.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body text-center bg-primary text-white rounded-4 p-4">
+          <h2 class="fw-bold">Expert Care</h2>
+          <p class="mt-3">
+            Access to world-class healthcare and specialized treatments from our team of experienced doctors and healthcare providers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold text-primary">Expertise & Facilities</h2>
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-lg border-0 h-100 rounded-4">
+          <img src="{% static 'image/kid.jpg' %}" class="card-img-top rounded-top-4" alt="Child Care">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Child Care</h5>
+            <p class="card-text text-muted">Specialized healthcare for infants and children, ensuring a healthy start for the next generation with compassionate medical support.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-lg border-0 h-100 rounded-4">
+          <img src="{% static 'image/Cardiology.jpg' %}" class="card-img-top rounded-top-4" alt="Cardiology">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Cardiology</h5>
+            <p class="card-text text-muted">Advanced heart care services including diagnostics and treatments, led by top cardiologists to keep your heart healthy and strong.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-lg border-0 h-100 rounded-4">
+          <img src="{% static 'image/dentalcare.jpg' %}" class="card-img-top rounded-top-4" alt="Eye Care">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Eye Care</h5>
+            <p class="card-text text-muted">Complete vision solutions from routine eye exams to complex surgeries using the latest ophthalmology technology.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-lg border-0 h-100 rounded-4">
+          <img src="{% static 'image/gynacology.jpg' %}" class="card-img-top rounded-top-4" alt="Surgery">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Surgery</h5>
+            <p class="card-text text-muted">Modern surgical facilities with a focus on minimally invasive techniques to ensure faster recovery and maximum patient safety."</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="our-doctors py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-danger">Expert Medical Team</h2>
+      <p class="text-muted">Your health is our priority. Meet our expert medical staff.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Doctor 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/ladydoc1.jpg' %}" alt="Dr. A" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Keerthi</h5>
+          <p class="text-muted">Neurologist</p>
+        </div>
+      </div>
+
+      <!-- Doctor 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/boy4.jpg' %}" alt="Dr.Vijay" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Vijay</h5>
+          <p class="text-muted">Cardiologistt</p>
+        </div>
+      </div>
+
+      <!-- Doctor 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/boy2.jpg' %}" alt="Dr. C" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Lakshan</h5>
+          <p class="text-muted">Dermatologist</p>
+        </div>
+      </div>
+
+      <!-- Doctor 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/lady2.jpg' %}" alt="Dr. D" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Harithaprasad</h5>
+          <p class="text-muted">Orthopedic Surgeon</p>
+        </div>
+      </div>
+
+      <!-- Doctor 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/lady3.jpg' %}" alt="Dr. E" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Anjali</h5>
+          <p class="text-muted">Pediatrician</p>
+        </div>
+      </div>
+
+      <!-- Doctor 6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card text-center p-4 shadow-sm rounded-4">
+          <img src="{% static 'image/boy3.jpg' %}" alt="Dr. F" class="doctor-img mb-3">
+          <h5 class="fw-bold text-dark mb-1">Dr. Vikram</h5>
+          <p class="text-muted">General Physician</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
