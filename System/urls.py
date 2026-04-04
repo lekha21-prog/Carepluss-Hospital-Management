@@ -14,6 +14,8 @@ urlpatterns = [
     path('doctor/dashboard/', doctor_dashboard, name='doctor_dashboard'),
     path('approve/<int:id>/', approve_booking, name='approve'),
     path('cancel/<int:id>/', cancel_booking, name='cancel'),
+path('admin-dashboard/', admin_dashboard, name='admin_dashboard'),
+path('delete-patient/<int:pk>/', delete_patient, name='delete_patient'),
 
 
 ]

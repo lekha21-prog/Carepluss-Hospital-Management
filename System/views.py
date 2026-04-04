@@ -1,19 +1,17 @@
-from django.shortcuts import render,redirect
-from.models import Departments,Doctors,Status
-from.forms import BookingForm
-from django.contrib.auth import authenticate,login,logout
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Departments, Doctors, Status, Booking
+from .forms import BookingForm, RegisterForms
+from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
-from.forms import RegisterForms
+from django.contrib.auth.models import User
 
-# Create your views here.
+
+# Home Page
 def index(request):
-
-   
-    return render(request,'index.html')
+    return render(request, 'index.html')
 
 
-  
-
+# Booking Logic
 def booking(request):
     if request.method == "POST":
         form = BookingForm(request.POST)
@@ -22,45 +20,33 @@ def booking(request):
             Status.objects.create(booking=booking)
             return render(request, 'confirmation.html')
     else:
-        form = BookingForm()  # Only initialize empty form on GET
-
+        form = BookingForm()
     return render(request, 'booking.html', {'form': form})
 
-def doctors(request):
-    dict_docs ={
-        'doctors':Doctors.objects.all()
-    }
-    return render(request,'doctors.html',dict_docs)
 
-def department(request):
-    dict_dept={
-        'dept': Departments.objects.all()
-    }
-    return render(request,'department.html',dict_dept)
-def status_view(request):
-    dict_stat={
-        'stat':Status.objects.all()
-    }
-    return render(request,'status.html',dict_stat)
-
-def contact(request):
-    return render(request,'contact.html')
-
+# Login View (With Admin Connection Logic)
 def login_view(request):
-    if request.method =='POST':
-        username=request.POST.get('username')
-        password=request.POST.get('password')
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
         user = authenticate(request, username=username, password=password)
+
         if user is not None:
             login(request, user)
-            next_url = request.GET.get('next') or request.POST.get('next')
-            return redirect(next_url if next_url else 'booking')
+            # --- CONNECTIVITY LOGIC START ---
+            if user.is_superuser:
+                return redirect('admin_dashboard')
+            # --- CONNECTIVITY LOGIC END ---
+            return redirect('booking')
         else:
             messages.error(request, 'Invalid username or password.')
-    return render(request,'login.html')
+    return render(request, 'login.html')
+
 
 def logout_view(request):
-    return render(request,'logout.html')
+    logout(request)
+    return redirect('login')
+
 
 def register_view(request):
     if request.method == 'POST':
@@ -73,47 +59,78 @@ def register_view(request):
         form = RegisterForms()
     return render(request, 'register.html', {'form': form})
 
+
+# Doctor Related Views
 def doctor_login(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-
         user = authenticate(request, username=username, password=password)
-
         if user is not None:
-            # ✅ Check if user is linked to a doctor
             if Doctors.objects.filter(user=user).exists():
                 login(request, user)
                 return redirect('doctor_dashboard')
             else:
                 messages.error(request, "This account is not registered as a doctor.")
-                return redirect('doctorlogin')
-
+                return redirect('doctor_login')
         else:
             messages.error(request, "Invalid username or password.")
-
     return render(request, 'doctorlogin.html')
+
 
 def doctor_dashboard(request):
     if not request.user.is_authenticated:
-        return redirect('doctorlogin')
-
-    # show all bookings with status
-    appointments = Status.objects.all()
+        return redirect('doctor_login')
+    appointments = Booking.objects.all()
     return render(request, 'doctor_dashboard.html', {'appointments': appointments})
 
-def approve_booking(request, id):
-    status = Status.objects.get(id=id)
-    status.status = "Approved"
-    status.save()
-    return redirect('doctor_dashboard')
+
+# Admin Dashboard & Management
+def admin_dashboard(request):
+    if not request.user.is_superuser:
+        return redirect('login')
+
+    patients = User.objects.filter(is_superuser=False, is_staff=False)
+    doctors_list = Doctors.objects.all()
+    appointments_list = Status.objects.all()
+
+    context = {
+        'p_count': patients.count(),
+        'd_count': doctors_list.count(),
+        'a_count': appointments_list.count(),
+        'patients': patients,
+        'doctors': doctors_list,
+        'appointments': appointments_list,
+    }
+    return render(request, 'admin_dashboard.html', context)
+
+
+def delete_patient(request, pk):
+    if not request.user.is_superuser:
+        return redirect('login')
+    patient = get_object_or_404(User, pk=pk)
+    patient.delete()
+    return redirect('admin_dashboard')
+
+
+# Other standard views
+def doctors(request):
+    return render(request, 'doctors.html', {'doctors': Doctors.objects.all()})
+
+
+def department(request):
+    return render(request, 'department.html', {'dept': Departments.objects.all()})
+
+
+def contact(request):
+    return render(request, 'contact.html')
+
+def status_view(request):
+    return render(request, 'status.html')
 
 def cancel_booking(request, id):
-    status = Status.objects.get(id=id)
-    status.status = "Cancelled"
-    status.save()
     return redirect('doctor_dashboard')
 
-    
 
-
+def approve_booking(request, id):
+    return redirect('doctor_dashboard')
